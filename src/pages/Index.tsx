@@ -56,8 +56,8 @@ const Index = () => {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const BUY_LINK = "https://pippinus.xyz";
-  const TG_LINK = "https://x.com/PippinusMaximus";
+  const BUY_LINK = "https://pump.fun";
+  const TG_LINK = "https://t.me/PippinusMaximus";
   const X_LINK = "https://x.com/PippinusMaximus";
 
   return (
