@@ -110,14 +110,14 @@ const Index = () => {
           <p className="text-sm md:text-base uppercase tracking-[0.3em] text-foreground/60 mb-10">
             Emperor of the Blockchain · Ruler of Eight Realms
           </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <a href={BUY_LINK} target="_blank" rel="noopener" className="px-8 py-4 bg-primary text-primary-foreground font-bold text-lg uppercase tracking-wider hover:bg-gold-glow transition-all hover:shadow-[0_0_30px_hsl(45_100%_50%/0.4)]">
+          <div className="flex flex-wrap justify-center gap-3 mb-16">
+            <a href={BUY_LINK} target="_blank" rel="noopener" className="px-6 py-3 bg-primary text-primary-foreground font-bold text-sm md:text-base uppercase tracking-wider hover:bg-gold-glow transition-all hover:shadow-[0_0_30px_hsl(45_100%_50%/0.4)]">
               🚀 Buy Now
             </a>
-            <a href={X_LINK} target="_blank" rel="noopener" className="px-8 py-4 border-2 border-foreground/30 text-foreground font-bold text-lg uppercase tracking-wider hover:border-primary hover:text-primary transition-all">
+            <a href={X_LINK} target="_blank" rel="noopener" className="px-6 py-3 border-2 border-foreground/30 text-foreground font-bold text-sm md:text-base uppercase tracking-wider hover:border-primary hover:text-primary transition-all">
               𝕏 Twitter
             </a>
-            <a href={TG_LINK} target="_blank" rel="noopener" className="px-8 py-4 border-2 border-foreground/30 text-foreground font-bold text-lg uppercase tracking-wider hover:border-primary hover:text-primary transition-all">
+            <a href={TG_LINK} target="_blank" rel="noopener" className="px-6 py-3 border-2 border-foreground/30 text-foreground font-bold text-sm md:text-base uppercase tracking-wider hover:border-primary hover:text-primary transition-all">
               💬 Telegram
             </a>
           </div>
