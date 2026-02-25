@@ -42,6 +42,7 @@ const Reveal = ({ children, delay = 0, className = "" }: { children: React.React
 const Index = () => {
   const [copied, setCopied] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 100);
@@ -62,9 +63,10 @@ const Index = () => {
   return (
     <div className="min-h-screen font-body">
       {/* NAV */}
-      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "bg-background/95 backdrop-blur-md border-b border-border" : ""}`}>
+      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "bg-background/95 backdrop-blur-md border-b border-border" : "bg-background/50 backdrop-blur-sm"}`}>
         <div className="container mx-auto px-6 py-4 flex items-center justify-between">
           <a href="#" className="font-display text-xl font-bold text-primary tracking-wider">PIPPINUS</a>
+          {/* Desktop nav */}
           <div className="hidden md:flex items-center gap-8">
             {["About", "Realms", "Tokenomics", "Roadmap", "Legion"].map((item) => (
               <a key={item} href={`#${item.toLowerCase()}`} className="text-sm uppercase tracking-widest text-foreground/70 hover:text-primary transition-colors">
@@ -72,6 +74,29 @@ const Index = () => {
               </a>
             ))}
             <a href={BUY_LINK} target="_blank" rel="noopener" className="px-4 py-2 bg-primary text-primary-foreground font-bold text-sm uppercase tracking-wider hover:bg-gold-glow transition-colors">
+              BUY $PIPPINUS
+            </a>
+          </div>
+          {/* Hamburger */}
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="md:hidden flex flex-col gap-1.5 p-2"
+            aria-label="Toggle menu"
+          >
+            <span className={`block w-6 h-0.5 bg-primary transition-all duration-300 ${menuOpen ? "rotate-45 translate-y-2" : ""}`} />
+            <span className={`block w-6 h-0.5 bg-primary transition-all duration-300 ${menuOpen ? "opacity-0" : ""}`} />
+            <span className={`block w-6 h-0.5 bg-primary transition-all duration-300 ${menuOpen ? "-rotate-45 -translate-y-2" : ""}`} />
+          </button>
+        </div>
+        {/* Mobile menu */}
+        <div className={`md:hidden overflow-hidden transition-all duration-300 ${menuOpen ? "max-h-96 border-t border-border" : "max-h-0"}`}>
+          <div className="container mx-auto px-6 py-4 flex flex-col gap-4 bg-background/95 backdrop-blur-md">
+            {["About", "Realms", "Tokenomics", "Roadmap", "Legion"].map((item) => (
+              <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenuOpen(false)} className="text-sm uppercase tracking-widest text-foreground/70 hover:text-primary transition-colors">
+                {item}
+              </a>
+            ))}
+            <a href={BUY_LINK} target="_blank" rel="noopener" className="px-4 py-2 bg-primary text-primary-foreground font-bold text-sm uppercase tracking-wider hover:bg-gold-glow transition-colors text-center">
               BUY $PIPPINUS
             </a>
           </div>
@@ -146,7 +171,15 @@ const Index = () => {
         </div>
       </div>
 
-      {/* THRONE SHOWCASE */}
+      {/* CONTRACT ADDRESS */}
+      <div className="bg-secondary py-4">
+        <div className="container mx-auto px-6 text-center">
+          <p className="font-display text-lg md:text-xl font-bold text-primary tracking-wider">
+            $PIPPINUS CA : <span className="text-foreground/60">coming soon</span>
+          </p>
+        </div>
+      </div>
+
       <section className="py-24 relative">
         <div className="container mx-auto px-6">
           <div className="grid md:grid-cols-2 gap-12 items-center">
