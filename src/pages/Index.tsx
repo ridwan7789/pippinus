@@ -63,7 +63,7 @@ const Index = () => {
   return (
     <div className="min-h-screen font-body">
       {/* NAV */}
-      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "bg-background/95 backdrop-blur-md border-b border-border" : "bg-background/50 backdrop-blur-sm"}`}>
+      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "bg-background/90 backdrop-blur-md border-b border-border" : ""}`}>
         <div className="container mx-auto px-6 py-4 flex items-center justify-between">
           <a href="#" className="font-display text-xl font-bold text-primary tracking-wider">PIPPINUS</a>
           {/* Desktop nav */}
